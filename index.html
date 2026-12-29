@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit card editor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Unit cards</h1>
+  <div class="set app" id="filter" role="group" aria-label="Faction shown"></div>
+  <div class="set app" id="size" role="group" aria-label="Card size"></div>
+  <div class="pair app" id="oneNav" hidden><button id="back">All cards</button><button id="prev">Previous</button><button id="next">Next</button></div>
+  <div class="pair app"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button></div>
+  <span id="status" role="status"></span>
+  <button id="save" class="primary app" disabled>Save to GitHub</button>
+  <button id="signout" class="app">Sign out</button>
+</header>
+<main>
+  <div id="signin" hidden>
+    <h2>Sign in with a GitHub key</h2>
+    <p>The cards are in a private repo. A key (GitHub calls it a personal access token) lets this page read and save them as you. You need it once per browser.</p>
+    <h3>If you own the repo</h3>
+    <ol>
+      <li>Open <a id="fine" target="_blank" rel="noopener">New fine-grained token</a>.</li>
+      <li>Under Repository access, choose “Only select repositories” and pick <b class="repo"></b>.</li>
+      <li>Under Permissions, check that Contents is listed as “Read and write”. If it is missing, add it.</li>
+      <li>Generate the token and copy it.</li>
+    </ol>
+    <h3>If you were invited to the repo</h3>
+    <ol>
+      <li>Accept the invitation: open <a id="invite" target="_blank" rel="noopener">the repo’s invitation page</a>.</li>
+      <li>Open <a id="classic" target="_blank" rel="noopener">New classic token</a>. The “repo” box should be ticked.</li>
+      <li>Generate the token and copy it. This kind of key opens every repo you can open, so don’t share it, and set an expiry date.</li>
+    </ol>
+    <form id="keyform">
+      <label for="key"><b>Paste the key</b></label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+      <label class="k"><input id="keep" type="checkbox" checked> Stay signed in on this browser. Untick on a shared computer.</label>
+      <p id="signerr" role="alert"></p>
+      <div><button class="primary" id="go">Sign in</button></div>
+    </form>
+  </div>
+  <div class="app"><p id="repo"></p><div id="list"></div></div>
+</main>
+<script src="js-yaml.min.js"></script>
+<script src="config.js"></script>
+<script src="cardfile.js"></script>
+<script src="github.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
